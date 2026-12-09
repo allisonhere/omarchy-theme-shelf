@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "allie.image-picker",
+  "name": "Theme Shelf",
+  "version": "1.0.0",
+  "author": "Omarchy",
+  "description": "Omarchy's image picker with per-theme visibility controls",
+  "kinds": [
+    "overlay"
+  ],
+  "keepLoaded": true,
+  "omarchy": {
+    "clonedFrom": "omarchy.image-picker"
+  },
+  "entryPoints": {
+    "overlay": "ImagePicker.qml"
+  }
+}

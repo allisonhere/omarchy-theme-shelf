@@ -1,0 +1,13 @@
+{
+  "action.hide": "Hide",
+  "action.unhide": "Unhide",
+  "action.back": "Back to themes",
+  "action.showHidden": "Show hidden themes",
+  "tooltip.hide": "Hide %1",
+  "tooltip.unhide": "Unhide %1",
+  "tooltip.toggleHidden": "Ctrl+Shift+H",
+  "empty.hidden": "No hidden themes",
+  "empty.visible": "All themes are hidden",
+  "empty.installed": "No themes to display",
+  "error.save": "Couldn’t save theme visibility"
+}
