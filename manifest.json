@@ -3,8 +3,9 @@
   "id": "allie.image-picker",
   "name": "Theme Shelf",
   "version": "1.0.0",
-  "author": "Omarchy",
-  "description": "Omarchy's image picker with per-theme visibility controls",
+  "author": "allisonhere",
+  "license": "MIT",
+  "description": "Hide the Omarchy themes you never use and restore them whenever you want.",
   "kinds": [
     "overlay"
   ],
