@@ -12,7 +12,7 @@ omarchy-shell shell rescanPlugins >/dev/null
 mkdir -p -- "$plugins_dir"
 staging=$(mktemp -d "$plugins_dir/.theme-shelf.XXXXXX")
 trap 'rm -rf -- "$staging"' EXIT
-cp -R -- "$project_dir"/{ImagePicker.qml,ImagePickerModel.js,PreviewHold.qml,manifest.json,LICENSE,i18n} "$staging/"
+cp -R -- "$project_dir"/{ThemeShelf.qml,ImagePickerModel.js,PreviewHold.qml,manifest.json,LICENSE,i18n} "$staging/"
 
 if [[ ! -e $destination && ! -L $destination ]]; then
   mv -T -- "$staging" "$destination"

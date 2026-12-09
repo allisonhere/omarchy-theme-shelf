@@ -13,6 +13,6 @@
     "clonedFrom": "omarchy.image-picker"
   },
   "entryPoints": {
-    "overlay": "ImagePicker.qml"
+    "overlay": "ThemeShelf.qml"
   }
 }
