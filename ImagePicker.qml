@@ -952,11 +952,6 @@ Item {
           readonly property real previewX: (width - root.expandedWidth) / 2
           readonly property bool mirrored: LayoutMirroring.enabled
 
-          function previewLeft(relativeIndex) {
-            if (relativeIndex <= 0) return previewX + relativeIndex * itemStep
-            return previewX + root.expandedWidth + root.sliceSpacing + (relativeIndex - 1) * itemStep
-          }
-
           Keys.priority: Keys.BeforeItem
           Keys.onPressed: function(event) {
             if (root.deleteConfirmOpen) {
@@ -1031,7 +1026,7 @@ Item {
               onPreviewSettledChanged: if (previewSettled) root.maybeReveal()
               onSelectedChanged: if (selected && previewReady) root.neighborImagesEnabled = true
 
-              readonly property real readingX: carousel.previewLeft(relativeIndex)
+              readonly property real readingX: selected ? carousel.previewX : (relativeIndex < 0 ? carousel.previewX + relativeIndex * carousel.itemStep : carousel.previewX + root.expandedWidth + root.sliceSpacing + (relativeIndex - 1) * carousel.itemStep)
               // A mirrored (right-to-left) layout runs the carousel from the
               // right, so the next image sits where the reading continues.
               x: carousel.mirrored ? carousel.width - readingX - width : readingX
@@ -1134,7 +1129,7 @@ Item {
         }
 
         Item {
-          id: visibilityButtons
+          id: visibilityRow
           anchors.top: carousel.bottom
           anchors.horizontalCenter: carousel.horizontalCenter
           width: carousel.width
@@ -1142,36 +1137,26 @@ Item {
           visible: root.themeMode
           enabled: root.layoutSettled && !root.deleteConfirmOpen && !root.pendingVisibilityChange
 
-          Repeater {
-            model: root.themeMode ? visibleImages : null
+          Button {
+            readonly property string filePath: root.currentPath()
 
-            delegate: Button {
-              id: visibilityButton
-              required property int imageIndex
-              required property int relativeIndex
-              readonly property var imageData: root.imageArray[imageIndex]
-              readonly property string filePath: imageData ? imageData.filePath : ""
-              readonly property real previewWidth: relativeIndex === 0 ? root.expandedWidth : root.sliceWidth
-              readonly property real readingX: carousel.previewLeft(relativeIndex) + (previewWidth - width) / 2
-
-              x: carousel.mirrored ? visibilityButtons.width - readingX - width : readingX
-              y: Style.space(7)
-              width: Math.min(implicitWidth, carousel.itemStep - 6)
-              height: Style.space(30)
-              visible: filePath !== ""
-              text: strings.t(root.showingHiddenThemes ? "action.unhide" : "action.hide")
-              tooltipText: strings.t(root.showingHiddenThemes ? "tooltip.unhide" : "tooltip.hide").arg(root.labelForPath(filePath))
-              Accessible.role: Accessible.Button
-              Accessible.name: tooltipText
-              Accessible.onPressAction: root.changeThemeVisibility(filePath)
-              bordered: true
-              background: root.dimColor
-              foreground: root.foreground
-              fontSize: Style.font.bodySmall
-              horizontalPadding: Style.space(8)
-              verticalPadding: 0
-              onClicked: root.changeThemeVisibility(filePath)
-            }
+            anchors.top: parent.top
+            anchors.topMargin: Style.space(7)
+            anchors.horizontalCenter: parent.horizontalCenter
+            height: Style.space(30)
+            visible: filePath !== ""
+            text: strings.t(root.showingHiddenThemes ? "action.unhide" : "action.hide")
+            tooltipText: strings.t(root.showingHiddenThemes ? "tooltip.unhide" : "tooltip.hide").arg(root.labelForPath(filePath))
+            Accessible.role: Accessible.Button
+            Accessible.name: tooltipText
+            Accessible.onPressAction: root.changeThemeVisibility(filePath)
+            bordered: true
+            background: root.dimColor
+            foreground: root.foreground
+            fontSize: Style.font.bodySmall
+            horizontalPadding: Style.space(8)
+            verticalPadding: 0
+            onClicked: root.changeThemeVisibility(filePath)
           }
         }
 
@@ -1179,7 +1164,7 @@ Item {
           id: selectedLabel
           textFormat: Text.PlainText
           visible: root.showLabels
-          anchors.top: visibilityButtons.bottom
+          anchors.top: visibilityRow.bottom
           anchors.topMargin: Style.space(16)
           anchors.horizontalCenter: carousel.horizontalCenter
           width: root.expandedWidth

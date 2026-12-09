@@ -1,6 +1,6 @@
 # Theme Shelf
 
-A copy of the Omarchy 4.6 theme carousel with a **Hide** button under each theme preview. Hidden themes stay installed and the picker remembers which ones you hid.
+A copy of the Omarchy 4.6 theme carousel with a **Hide** button under the centered theme preview. Hidden themes stay installed and the picker remembers which ones you hid.
 
 ## Install
 
@@ -16,7 +16,7 @@ If you already have a local checkout, you can also run `./install.sh`. To switch
 
 Open the usual **Theme** menu or press **Super+Ctrl+T**.
 
-- Click **Hide** under a preview or press **Ctrl+H** on the selected theme.
+- Click **Hide** under the centered preview or press **Ctrl+H**.
 - Click **Show hidden themes** or press **Ctrl+Shift+H** to open the hidden list. **Unhide** restores a theme to the normal list.
 
 ## Restore the built-in picker
